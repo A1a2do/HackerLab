@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b0n3trvcphc3t"]
+
+[ext_resource type="Script" uid="uid://c3mdknp6lglv2" path="res://UI/Title Screen/title_screen.gd" id="1_5liik"]
+[ext_resource type="FontFile" uid="uid://dklwtptqps80a" path="res://Assets/Fonts/BlackOpsOne-Regular.ttf" id="2_36157"]
+[ext_resource type="Script" uid="uid://bbn5dw1vr4hbf" path="res://UI/Title Screen/title_anim.gd" id="3_jc6m6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ph7le"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1kfa"]
+bg_color = Color(0.24115604, 0.24115607, 0.24115595, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="Title Screen" type="Node2D" unique_id=1647442042]
+script = ExtResource("1_5liik")
+
+[node name="PlayButton" type="Button" parent="." unique_id=539959523]
+offset_left = 430.0
+offset_top = 451.0
+offset_right = 686.0
+offset_bottom = 543.0
+theme_override_font_sizes/font_size = 63
+theme_override_styles/normal = SubResource("StyleBoxFlat_ph7le")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u1kfa")
+text = "PLAY"
+
+[node name="Title" type="Label" parent="." unique_id=1400648705]
+offset_left = 241.0
+offset_top = 195.0
+offset_right = 910.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("2_36157")
+theme_override_font_sizes/font_size = 115
+text = "HackerLab"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_jc6m6")
+bounce_amp = 12.0
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
