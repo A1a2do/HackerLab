@@ -8,8 +8,13 @@ extends CharacterBody3D
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	if GameManager.has_checkpoint:
+		global_position = GameManager.last_checkpoint_pos
 
 func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
 	# Mouse Movement
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_senv)
@@ -34,3 +39,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	move_and_slide()
+
+func die() -> void:
+	get_tree().call_deferred("reload_current_scene")
