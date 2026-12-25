@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
-@export var SPEED := 5.0
-@export var JUMP_VELOCITY := 5.0
+@export var SPEED := 5.5
+@export var JUMP_VELOCITY := 5.5
 @export var mouse_senv := 0.002
 
 @onready var cam : Camera3D = $Camera3D

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0qk058xljlrh"]
 
 [ext_resource type="PackedScene" uid="uid://gey0qeodtqc0" path="res://Scenes/Checkpoint/checkpoint.tscn" id="1_kry3j"]
+[ext_resource type="PackedScene" uid="uid://kcks58bvgbfr" path="res://Scenes/Spike/spike.tscn" id="2_6bp64"]
 [ext_resource type="PackedScene" uid="uid://khsy2ydvtuv0" path="res://Scenes/Player/player.tscn" id="2_21xkr"]
 [ext_resource type="Texture2D" uid="uid://4h2hbkxwmg6a" path="res://Assets/Backgrounds/circuit-pattern_revised.png" id="3_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bjagn77tosixk" path="res://Assets/Backgrounds/circuit-pattern-2.png" id="4_344ge"]
@@ -29,10 +30,10 @@ size = Vector3(0.12695313, 1, 1.775528)
 size = Vector3(0.12695313, 1, 1.7784576)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vk4q2"]
-size = Vector3(6, 0.75097656, 3)
+size = Vector3(4.3398438, 0.75097656, 3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_p6jpk"]
-size = Vector3(6, 0.5, 3)
+size = Vector3(4.4052734, 0.5, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t3k2"]
 albedo_color = Color(0.06666667, 0.06666667, 0.06666667, 1)
@@ -119,34 +120,34 @@ size = Vector3(1341.1777, 1, 2368.1292)
 
 [node name="Level 1" type="Node3D" parent="." unique_id=942203465]
 
-[node name="Start" type="StaticBody3D" parent="Level 1" unique_id=552510827]
+[node name="Save" type="StaticBody3D" parent="Level 1" unique_id=552510827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.387138, -621.17084, -281.21603)
 
-[node name="Checkpoint" parent="Level 1/Start" unique_id=1140383620 instance=ExtResource("1_kry3j")]
+[node name="Checkpoint" parent="Level 1/Save" unique_id=1140383620 instance=ExtResource("1_kry3j")]
 transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0.07428932, 0.18103027, -0.4439087)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Start" unique_id=657390553]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Save" unique_id=657390553]
 shape = SubResource("BoxShape3D_amr5s")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Start" unique_id=1617869754]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Save" unique_id=1617869754]
 transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_1r6ip")
 surface_material_override/0 = SubResource("StandardMaterial3D_a3d8c")
 
-[node name="Misc" type="Node3D" parent="Level 1/Start" unique_id=1665380102]
+[node name="Misc" type="Node3D" parent="Level 1/Save" unique_id=1665380102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.3707886)
 
-[node name="Arrow1" type="MeshInstance3D" parent="Level 1/Start/Misc" unique_id=530045457]
+[node name="Arrow1" type="MeshInstance3D" parent="Level 1/Save/Misc" unique_id=530045457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.087158)
 mesh = SubResource("BoxMesh_5yls4")
 surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
 
-[node name="Arrow2" type="MeshInstance3D" parent="Level 1/Start/Misc" unique_id=740005888]
+[node name="Arrow2" type="MeshInstance3D" parent="Level 1/Save/Misc" unique_id=740005888]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.62301826, 0, 8.024445)
 mesh = SubResource("BoxMesh_6t3k2")
 surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
 
-[node name="Arrow3" type="MeshInstance3D" parent="Level 1/Start/Misc" unique_id=2039270531]
+[node name="Arrow3" type="MeshInstance3D" parent="Level 1/Save/Misc" unique_id=2039270531]
 transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 0.64320946, 0, 8.023407)
 mesh = SubResource("BoxMesh_vk4q2")
 surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
@@ -169,6 +170,99 @@ transform = Transform3D(0.9075663, -0.4199088, 0, 0.39757955, 0.8593052, 0.32175
 shape = SubResource("BoxShape3D_vk4q2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform2" unique_id=749600491]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_p6jpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")
+
+[node name="Platform3" type="StaticBody3D" parent="Level 1" unique_id=1678704340]
+transform = Transform3D(0.9403796, 0.07213695, -0.33238903, 0.041434042, 0.945676, 0.32245925, 0.33759353, -0.3170063, 0.8863055, 16.355982, -616.3354, -261.38068)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Platform3" unique_id=1886903796]
+shape = SubResource("BoxShape3D_vk4q2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform3" unique_id=1396931796]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_p6jpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")
+
+[node name="Platform4" type="StaticBody3D" parent="Level 1" unique_id=683692034]
+transform = Transform3D(0.9991342, 0.037786234, -0.017410934, -0.03165002, 0.9619428, 0.27141213, 0.027003933, -0.27062583, 0.9623058, 13.306215, -614.8782, -256.05444)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Platform4" unique_id=1159871848]
+shape = SubResource("BoxShape3D_vk4q2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform4" unique_id=279710521]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_p6jpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")
+
+[node name="Platform5" type="StaticBody3D" parent="Level 1" unique_id=49097173]
+transform = Transform3D(0.9473793, -0.22979932, 0.22285685, 0.19585507, 0.96677184, 0.16429576, -0.25320673, -0.11200254, 0.96090674, 15.178286, -613.03375, -250.73795)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Platform5" unique_id=1623109958]
+shape = SubResource("BoxShape3D_vk4q2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform5" unique_id=618651363]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_p6jpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")
+
+[node name="Save2" type="StaticBody3D" parent="Level 1" unique_id=63960301]
+transform = Transform3D(0.64018655, 3.7252903e-09, -0.7682196, 0, 1, -2.9802322e-08, 0.76821953, -1.4901161e-08, 0.6401865, 16.971941, -611.8878, -237.08987)
+
+[node name="Checkpoint" parent="Level 1/Save2" unique_id=1280429868 instance=ExtResource("1_kry3j")]
+transform = Transform3D(5.5, 0, 0, 0, 5.5, 0, 0, 0, 5.5, 0.07428932, 0.18103027, -0.4439087)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Save2" unique_id=341182082]
+shape = SubResource("BoxShape3D_amr5s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Save2" unique_id=1920581503]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_1r6ip")
+surface_material_override/0 = SubResource("StandardMaterial3D_a3d8c")
+
+[node name="Misc" type="Node3D" parent="Level 1/Save2" unique_id=1408577392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.3707886)
+
+[node name="Arrow1" type="MeshInstance3D" parent="Level 1/Save2/Misc" unique_id=1293193322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.087158)
+mesh = SubResource("BoxMesh_5yls4")
+surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
+
+[node name="Arrow2" type="MeshInstance3D" parent="Level 1/Save2/Misc" unique_id=1665615987]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.62301826, 0, 8.024445)
+mesh = SubResource("BoxMesh_6t3k2")
+surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
+
+[node name="Arrow3" type="MeshInstance3D" parent="Level 1/Save2/Misc" unique_id=1002263126]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, 0.64320946, 0, 8.023407)
+mesh = SubResource("BoxMesh_vk4q2")
+surface_material_override/0 = SubResource("StandardMaterial3D_4e4y2")
+
+[node name="Platform6" type="StaticBody3D" parent="Level 1" unique_id=929633404]
+transform = Transform3D(1.0000002, 0, 0, 0, 1, 0, 0, 0, 1.0000004, 9.75381, -610.6284, -227.84444)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Platform6" unique_id=1406858250]
+shape = SubResource("BoxShape3D_vk4q2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform6" unique_id=957792641]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_p6jpk")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")
+
+[node name="Spike" parent="Level 1/Platform6" unique_id=1350201358 instance=ExtResource("2_6bp64")]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999964, 1.6678076, 0.62841797, 0.84443665)
+
+[node name="Spike2" parent="Level 1/Platform6" unique_id=2131998811 instance=ExtResource("2_6bp64")]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999964, 1.6678076, 0.62841797, -0.84072876)
+
+[node name="Platform7" type="StaticBody3D" parent="Level 1" unique_id=518997235]
+transform = Transform3D(0.7071069, 0, -0.70710695, 0.16454262, 0.97254896, 0.16454263, 0.6876961, -0.23269832, 0.68769616, 9.75381, -608.4684, -220.06921)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level 1/Platform7" unique_id=1998912987]
+shape = SubResource("BoxShape3D_vk4q2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level 1/Platform7" unique_id=755368245]
 transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_p6jpk")
 surface_material_override/0 = SubResource("StandardMaterial3D_6t3k2")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://kcks58bvgbfr"]
+
+[ext_resource type="Script" uid="uid://ckx3ggyjk5q7i" path="res://Scenes/Spike/spike.gd" id="1_p4m60"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p4m60"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_344ge"]
+top_radius = 0.0
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya6iy"]
+albedo_color = Color(0.572994, 0.116439976, 0.16185379, 1)
+
+[node name="Spike" type="Area3D" unique_id=1350201358]
+script = ExtResource("1_p4m60")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1804408452]
+shape = SubResource("BoxShape3D_p4m60")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=693395695]
+mesh = SubResource("CylinderMesh_344ge")
+surface_material_override/0 = SubResource("StandardMaterial3D_ya6iy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
